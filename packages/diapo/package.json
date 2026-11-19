@@ -1,0 +1,63 @@
+{
+  "name": "@kud/diapo",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "A Slidev workflow CLI: create, run, export and delete decks.",
+  "license": "MIT",
+  "bin": {
+    "diapo": "dist/cli.js"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "templates"
+  ],
+  "scripts": {
+    "dev": "tsx src/cli.ts",
+    "build": "tsup src/cli.ts src/index.ts --format esm --dts",
+    "build:watch": "tsup src/cli.ts src/index.ts --format esm --dts --watch",
+    "clean": "rm -rf dist",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@kud/ink-ui": "0.44.1",
+    "@slidev/cli": "53.1.0",
+    "chalk": "6.0.1",
+    "citty": "0.2.2",
+    "execa": "10.2.1",
+    "ink": "8.0.0",
+    "jiti": "2.7.0",
+    "react": "19.3.1",
+    "trash": "10.1.1"
+  },
+  "peerDependencies": {
+    "playwright-chromium": ">=1.10.0"
+  },
+  "peerDependenciesMeta": {
+    "playwright-chromium": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@kud/cli-testing": "0.1.0",
+    "@types/node": "26.6.6",
+    "@types/react": "19.3.0",
+    "tsup": "9.0.0",
+    "tsx": "4.23.15",
+    "typescript": "6.0.3",
+    "vitest": "4.1.10"
+  },
+  "engines": {
+    "node": ">=22.22.0"
+  }
+}

@@ -1,0 +1,25 @@
+.slidev-layout {
+  font-family: var(--diapo-font-sans);
+  color: var(--diapo-color-fg);
+  background: var(--diapo-color-bg);
+}
+
+.slidev-layout h1,
+.slidev-layout h2,
+.slidev-layout h3 {
+  color: var(--diapo-color-fg);
+  letter-spacing: -0.01em;
+}
+
+.slidev-layout h1 {
+  font-weight: 700;
+}
+
+.slidev-layout a {
+  color: var(--diapo-color-accent);
+  border-bottom: none;
+}
+
+.slidev-layout code {
+  font-family: var(--diapo-font-mono);
+}

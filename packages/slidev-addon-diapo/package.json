@@ -1,0 +1,22 @@
+{
+  "name": "@kud/slidev-addon-diapo",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "A neutral Slidev addon: design tokens, base styles, mermaid setup and a few presentation components.",
+  "license": "MIT",
+  "keywords": [
+    "slidev-addon",
+    "slidev"
+  ],
+  "files": [
+    "components",
+    "setup",
+    "styles"
+  ],
+  "engines": {
+    "slidev": ">=53.0.0"
+  },
+  "peerDependencies": {
+    "@slidev/cli": ">=53.0.0"
+  }
+}

@@ -1,0 +1,27 @@
+:root {
+  --diapo-color-bg: #ffffff;
+  --diapo-color-fg: #1c1f26;
+  --diapo-color-muted: #5d6573;
+  --diapo-color-accent: #2f6fed;
+  --diapo-color-accent-soft: #e6eefe;
+  --diapo-color-surface: #f4f6fa;
+  --diapo-color-border: #d9dee7;
+  --diapo-font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --diapo-font-mono: "JetBrains Mono", ui-monospace, "SF Mono", monospace;
+  --diapo-space-1: 0.25rem;
+  --diapo-space-2: 0.5rem;
+  --diapo-space-3: 1rem;
+  --diapo-space-4: 1.5rem;
+  --diapo-space-5: 2.5rem;
+  --diapo-radius: 0.75rem;
+}
+
+.dark {
+  --diapo-color-bg: #14171d;
+  --diapo-color-fg: #f1f3f7;
+  --diapo-color-muted: #9aa3b2;
+  --diapo-color-accent: #7aa2ff;
+  --diapo-color-accent-soft: #1f2a44;
+  --diapo-color-surface: #1c2029;
+  --diapo-color-border: #2d3340;
+}
