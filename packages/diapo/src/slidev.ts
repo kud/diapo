@@ -35,6 +35,16 @@ export const hasPackage = (root: string, name: string): boolean => {
   return parent === root ? false : hasPackage(parent, name)
 }
 
+// Slidev must not inherit the NODE_ENV diapo set for its own UI: in production
+// mode its dev and export servers render a blank page.
+export const slidevEnv = (env: NodeJS.ProcessEnv): NodeJS.ProcessEnv => {
+  const { DIAPO_OWNS_NODE_ENV: owns, ...rest } = env
+  if (owns !== "1") return rest
+  const withoutNodeEnv = { ...rest }
+  delete withoutNodeEnv.NODE_ENV
+  return withoutNodeEnv
+}
+
 export const runSlidev = async (
   root: string,
   args: string[],
@@ -45,5 +55,10 @@ export const runSlidev = async (
       `diapo: ${process.execPath} ${bin} ${args.join(" ")}\n`,
     )
   }
-  await execa(process.execPath, [bin, ...args], { cwd: root, stdio: "inherit" })
+  await execa(process.execPath, [bin, ...args], {
+    cwd: root,
+    stdio: "inherit",
+    env: slidevEnv(process.env),
+    extendEnv: false,
+  })
 }

@@ -4,6 +4,7 @@ import { devCommand } from "./commands/dev.js"
 import { exportCommand } from "./commands/export.js"
 import { newCommand } from "./commands/new.js"
 import { fail } from "./errors.js"
+import { runMenu } from "./menu.js"
 
 const NAME = "diapo"
 const subCommands = {
@@ -19,8 +20,12 @@ const main = defineCommand({
     description: "A Slidev workflow CLI: create, run, export and delete decks.",
   },
   subCommands,
-  run: ({ rawArgs }) => {
+  run: async ({ rawArgs }) => {
     if (rawArgs.some((arg) => arg in subCommands)) return
+    if (process.stdin.isTTY && process.stdout.isTTY) {
+      await runMenu(process.cwd()).catch(fail)
+      return
+    }
     console.log(
       `Usage: ${NAME} <command>\nRun \`${NAME} --help\` to list commands.`,
     )

@@ -1,11 +1,12 @@
 ---
 theme: default
-title: "{{name}}"
+title: "{{title}}"
+author: "{{author}}"
 addons:
   - "@kud/slidev-addon-diapo"
 ---
 
-# {{name}}
+# {{title}}
 
 A short subtitle for the deck
 

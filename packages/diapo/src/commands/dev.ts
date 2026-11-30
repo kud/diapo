@@ -1,8 +1,8 @@
 import { defineCommand } from "citty"
+import { presentDeck } from "../actions.js"
 import { loadWorkspace } from "../config.js"
 import { withErrors } from "../errors.js"
 import { resolveDeck } from "../resolve-deck.js"
-import { runSlidev } from "../slidev.js"
 
 export const devCommand = defineCommand({
   meta: { name: "dev", description: "Run a deck in the Slidev dev server" },
@@ -13,7 +13,6 @@ export const devCommand = defineCommand({
   run: withErrors(async ({ args }) => {
     const workspace = await loadWorkspace(process.cwd())
     const deck = await resolveDeck(workspace, args.deck)
-    const flags = args.open ? ["--open"] : []
-    await runSlidev(workspace.root, [deck.entry, ...flags])
+    await presentDeck(workspace, deck, args.open)
   }),
 })
