@@ -5,6 +5,7 @@ import { exportCommand } from "./commands/export.js"
 import { newCommand } from "./commands/new.js"
 import { fail } from "./errors.js"
 import { runMenu } from "./menu.js"
+import { packageVersion } from "./version.js"
 
 const NAME = "diapo"
 const subCommands = {
@@ -17,6 +18,7 @@ const subCommands = {
 const main = defineCommand({
   meta: {
     name: NAME,
+    version: packageVersion(),
     description: "A Slidev workflow CLI: create, run, export and delete decks.",
   },
   subCommands,
