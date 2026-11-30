@@ -1,6 +1,7 @@
 import { Box, Text, render, useApp } from "ink"
 import { ConfirmInput, Page, Select, colors, useAppKeys } from "@kud/ink-ui"
 import React from "react"
+import { deckLabel } from "../decks.js"
 import type { Deck } from "../decks.js"
 
 type PickerProps = {
@@ -11,7 +12,10 @@ type PickerProps = {
 const DeckPicker = ({ decks, onPick }: PickerProps) => {
   const { exit } = useApp()
   useAppKeys({ onQuit: exit })
-  const options = decks.map((deck) => ({ label: deck.name, value: deck.name }))
+  const options = decks.map((deck) => ({
+    label: deckLabel(deck),
+    value: deck.name,
+  }))
   const pick = (name: string) => {
     const deck = decks.find((item) => item.name === name)
     if (deck) onPick(deck)

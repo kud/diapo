@@ -21,7 +21,7 @@
   ],
   "scripts": {
     "dev": "tsx src/cli.ts",
-    "build": "tsup src/cli.ts src/index.ts --format esm --dts",
+    "build": "tsup src/cli.ts src/index.ts --format esm --dts --clean",
     "build:watch": "tsup src/cli.ts src/index.ts --format esm --dts --watch",
     "clean": "rm -rf dist",
     "typecheck": "tsc --noEmit",
@@ -59,5 +59,13 @@
   },
   "engines": {
     "node": ">=22.22.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kud/diapo.git",
+    "directory": "packages/diapo"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

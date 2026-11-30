@@ -1,8 +1,7 @@
 import { defineCommand } from "citty"
-import trash from "trash"
+import { trashDeck } from "../actions.js"
 import { loadWorkspace } from "../config.js"
 import { withErrors } from "../errors.js"
-import { deleteDeck } from "../delete-deck.js"
 import { resolveDeck } from "../resolve-deck.js"
 import { confirmDelete } from "../ui/deck-picker.js"
 
@@ -25,7 +24,7 @@ export const deleteCommand = defineCommand({
       process.stdout.write("Cancelled.\n")
       return
     }
-    await deleteDeck(deck, trash)
+    await trashDeck(deck)
     process.stdout.write(`Moved ${deck.name} to the trash\n`)
   }),
 })

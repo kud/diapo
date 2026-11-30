@@ -1,7 +1,10 @@
+import { spawnSync } from "node:child_process"
+import { readFile } from "node:fs/promises"
 import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
 import { runCli } from "@kud/cli-testing"
 import { describe, expect, it } from "vitest"
+import { makeTempDir } from "./test-workspace.js"
 
 const packageRoot = join(dirname(fileURLToPath(import.meta.url)), "..")
 const tsx = join(packageRoot, "node_modules", ".bin", "tsx")
@@ -33,5 +36,34 @@ describe("diapo cli", () => {
     const result = diapo("export", "demo")
     expect(result.status).toBe(1)
     expect(result.stderr).toContain("pnpm add -D playwright-chromium")
+  })
+})
+
+describe("diapo new", () => {
+  it("derives the deck name from --title and fills it in", async () => {
+    const cwd = await makeTempDir()
+    const result = spawnSync(
+      tsx,
+      [entry, "new", "--title", "Board Update", "--author", "Ada"],
+      { cwd, encoding: "utf8", timeout: 30_000 },
+    )
+    expect(result.status).toBe(0)
+    const slides = await readFile(
+      join(cwd, "decks", "board-update", "slides.md"),
+      "utf8",
+    )
+    expect(slides).toContain('title: "Board Update"')
+  })
+
+  it("asks for a name or title without a terminal", () => {
+    const result = diapo("new")
+    expect(result.status).toBe(1)
+    expect(result.stderr).toContain("--title")
+  })
+
+  it("refuses a name that escapes the decks folder", () => {
+    const result = diapo("new", "../escape")
+    expect(result.status).toBe(1)
+    expect(result.stderr).toContain("Invalid deck name")
   })
 })

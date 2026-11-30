@@ -18,5 +18,13 @@
   },
   "peerDependencies": {
     "@slidev/cli": ">=53.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kud/diapo.git",
+    "directory": "packages/slidev-addon-diapo"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
