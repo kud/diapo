@@ -26,7 +26,7 @@
 - 🗂️ **A deck picker** — leave the name off and choose from an interactive list, labelled with each deck's title
 - 🗑️ **Safe deletes** — `diapo delete` moves a deck to the trash, after a confirmation
 - ⚙️ **Typed config** — `diapo.config.ts` with `defineConfig`, found by walking up from the current directory
-- 🧩 **A neutral addon** — design tokens, base styles, a mermaid setup and four presentation components, ready for a brand theme to layer over
+- 🧩 **A neutral addon** — design tokens, base styles, a mermaid setup and eight presentation components, ready for a brand theme to layer over
 
 ## 🚀 Quick Start
 
@@ -210,7 +210,7 @@ The full list of tokens and components is in the [addon README](packages/slidev-
 │   │   │   └── ui/             # deck picker and delete confirmation
 │   │   └── templates/default/  # the built-in deck template
 │   └── slidev-addon-diapo/
-│       ├── components/         # SlideHeader, Quote, StatCard, Steps
+│       ├── components/         # SlideHeader, Quote, StatCard, Steps, Callout, KeyValue, Timeline, Badge
 │       ├── setup/              # mermaid configuration
 │       └── styles/             # tokens and base styles
 ├── eslint.config.js
