@@ -19,10 +19,11 @@
 
 ## 🌟 Features
 
-- 🆕 **Decks from templates** — `diapo new` copies a template into your decks folder and fills in the deck name
+- 🆕 **Decks from templates** — `diapo new` copies a template into your decks folder and fills in its name, title, author and date, asking for what you left out
+- 🧭 **An interactive menu** — run `diapo` on its own to pick a deck, or make one, then present, export or trash it
 - ▶️ **One command to present** — `diapo dev` runs a deck in the Slidev dev server
 - 🖨️ **Timestamped exports** — PDF, PNG, PPTX or Markdown, each run written to its own dated folder
-- 🗂️ **A deck picker** — leave the name off and choose from an interactive list
+- 🗂️ **A deck picker** — leave the name off and choose from an interactive list, labelled with each deck's title
 - 🗑️ **Safe deletes** — `diapo delete` moves a deck to the trash, after a confirmation
 - ⚙️ **Typed config** — `diapo.config.ts` with `defineConfig`, found by walking up from the current directory
 - 🧩 **A neutral addon** — design tokens, base styles, a mermaid setup and four presentation components, ready for a brand theme to layer over
@@ -85,14 +86,16 @@ Every command that takes a `[deck]` argument opens the deck picker when the name
 
 | Command               | Flags                                               | Description                                           |
 | --------------------- | --------------------------------------------------- | ----------------------------------------------------- |
-| `diapo new <name>`    | `-t, --template <name>`                             | Create a deck from a template                         |
+| `diapo`               |                                                     | Interactive menu: pick or create a deck, then act     |
+| `diapo new [name]`    | `--title`, `-a, --author`, `-t, --template <name>`  | Create a deck from a template                         |
 | `diapo dev [deck]`    | `--open`                                            | Run a deck in the Slidev dev server                   |
 | `diapo export [deck]` | `-f, --format <pdf\|png\|pptx\|md>` (default `pdf`) | Export a deck with `slidev export`                    |
 | `diapo delete [deck]` | `-y, --yes`                                         | Move a deck to the trash, asking first unless `--yes` |
 
 How the details behave:
 
-- **Templates** — `diapo new` uses the built-in `default` template unless `--template` names one registered under `templates` in your config. An unknown name lists the ones available. It refuses to overwrite an existing deck.
+- **Templates** — `diapo new` uses the `default` template unless `--template` names one registered under `templates` in your config; registering your own `default` replaces the built-in one. An unknown name lists the ones available. It refuses to overwrite an existing deck.
+- **Names** — with no name, `diapo new` derives one from `--title` (`"Board Update"` becomes `board-update`). In a terminal it asks for the title, the author and, when several are registered, the template. A name may only hold letters, digits, dots, dashes and underscores.
 - **Exports** — files land in `<exportsDir>/<deck>/<YYYYMMDD-HHMMSS>/`, with the timestamp in UTC, so repeated exports never overwrite each other.
 - **Decks** — a deck is any folder directly inside `decksDir` that contains a `slides.md`.
 
@@ -118,7 +121,14 @@ export default defineConfig({
 | `exportsDir` | `string`                 | `"exports"` | Where exports are written                                         |
 | `templates`  | `Record<string, string>` | `{}`        | Template name to directory, used by `diapo new --template <name>` |
 
-A template is a folder with a `slides.md`. Any `{{name}}` in that file is replaced with the deck name when the template is copied.
+A template is a folder with a `slides.md`, plus anything else the deck needs (a `setup/` folder, images). When it is copied, these placeholders are filled in every text file:
+
+| Placeholder  | Value                                   |
+| ------------ | --------------------------------------- |
+| `{{name}}`   | The deck folder name                    |
+| `{{title}}`  | `--title`, or the deck name without one |
+| `{{author}}` | `--author`, or empty                    |
+| `{{date}}`   | Today, as `YYYY-MM-DD`                  |
 
 ## 🎨 Brand themes
 
@@ -193,6 +203,7 @@ The full list of tokens and components is in the [addon README](packages/slidev-
 │   │   ├── src/
 │   │   │   ├── cli.ts          # entry point and command wiring
 │   │   │   ├── commands/       # new, dev, export, delete
+│   │   │   ├── menu.ts         # the bare `diapo` interactive menu
 │   │   │   ├── config.ts       # defineConfig and workspace loading
 │   │   │   ├── decks.ts        # deck discovery
 │   │   │   ├── templates.ts    # template resolution and copying
