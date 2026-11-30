@@ -20,6 +20,15 @@ describe("diapo cli", () => {
     expect(result.stdout).toContain("Usage: diapo <command>")
   })
 
+  it("prints the package version with --version", async () => {
+    const { version } = JSON.parse(
+      await readFile(join(packageRoot, "package.json"), "utf8"),
+    ) as { version: string }
+    const result = diapo("--version")
+    expect(result.status).toBe(0)
+    expect(result.stdout.trim()).toBe(version)
+  })
+
   it("creates a deck from the built-in template", () => {
     const result = diapo("new", "demo")
     expect(result.status).toBe(0)
