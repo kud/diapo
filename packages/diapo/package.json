@@ -1,6 +1,6 @@
 {
   "name": "@kud/diapo",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "description": "A Slidev workflow CLI: create, run, export and delete decks.",
   "license": "MIT",
