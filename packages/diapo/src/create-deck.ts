@@ -23,6 +23,16 @@ const askOrCancel = async (
   return answer.trim()
 }
 
+const chooseTemplate = async (names: string[]): Promise<string | undefined> => {
+  if (names.length < 2) return undefined
+  const picked = await choose(
+    "Template",
+    names.map((name) => ({ label: name, value: name })),
+  )
+  if (picked === null) throw new DiapoError("Cancelled.")
+  return picked
+}
+
 // Fills in what the flags left out, by prompting when there is a terminal.
 // Without one, the flags must be enough on their own.
 const completeOptions = async (
@@ -33,14 +43,7 @@ const completeOptions = async (
   const title = options.title ?? (await askOrCancel("Deck title"))
   const author = options.author ?? (await askOrCancel("Author (optional)"))
   const names = templateNames(workspace.config.templates)
-  const template =
-    options.template ??
-    (names.length > 1
-      ? ((await choose(
-          "Template",
-          names.map((name) => ({ label: name, value: name })),
-        )) ?? undefined)
-      : undefined)
+  const template = options.template ?? (await chooseTemplate(names))
   return { ...options, title, author: author || undefined, template }
 }
 

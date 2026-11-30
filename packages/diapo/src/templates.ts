@@ -14,13 +14,13 @@ export type TemplateVars = {
   date?: string
 }
 
+// .vue is left out: `{{ title }}` there is Vue interpolation, not ours.
 const TEXT_EXTENSIONS = new Set([
   ".md",
   ".ts",
   ".mts",
   ".js",
   ".mjs",
-  ".vue",
   ".css",
   ".json",
   ".yaml",
@@ -41,7 +41,8 @@ export const resolveTemplateDir = (
   name: string | undefined,
   templates: Record<string, string>,
 ): string => {
-  const configured = templates[name ?? BUILT_IN_TEMPLATE]
+  const key = name ?? BUILT_IN_TEMPLATE
+  const configured = Object.hasOwn(templates, key) ? templates[key] : undefined
   if (configured) return configured
   if (!name || name === BUILT_IN_TEMPLATE) return builtInTemplateDir()
   const known = templateNames(templates).join(", ")
@@ -60,9 +61,15 @@ export const fillPlaceholders = (
     author: vars.author ?? "",
     date: vars.date ?? today(),
   }
-  return source.replace(/\{\{\s*(name|title|author|date)\s*\}\}/g, (_, key) =>
-    String(values[key]),
-  )
+  // Inside a double-quoted string (YAML headmatter, JSON) the value is escaped,
+  // so a title holding quotes or backslashes keeps the file valid.
+  return source
+    .replace(/"\{\{\s*(name|title|author|date)\s*\}\}"/g, (_, key: string) =>
+      JSON.stringify(values[key]),
+    )
+    .replace(/\{\{\s*(name|title|author|date)\s*\}\}/g, (_, key: string) =>
+      String(values[key]),
+    )
 }
 
 const listTextFiles = async (dir: string): Promise<string[]> => {

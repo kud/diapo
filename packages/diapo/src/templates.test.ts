@@ -112,3 +112,36 @@ describe("copyTemplate placeholders", () => {
     expect(await readFile(join(target, "logo.png"), "utf8")).toBe("{{name}}")
   })
 })
+
+describe("placeholder edge cases", () => {
+  it("escapes values inside double-quoted strings", () => {
+    const filled = fillPlaceholders('title: "{{title}}"\n# {{title}}', {
+      name: "talk",
+      title: 'The "new" API \\ v2',
+    })
+    expect(filled).toBe(
+      'title: "The \\"new\\" API \\\\ v2"\n# The "new" API \\ v2',
+    )
+  })
+
+  it("ignores template names that only exist on the prototype", () => {
+    expect(() => resolveTemplateDir("constructor", {})).toThrow(
+      /Unknown template/,
+    )
+  })
+
+  it("leaves Vue interpolation in .vue files alone", async () => {
+    const root = await makeTempDir()
+    const template = join(root, "tpl")
+    await writeFileDeep(join(template, "slides.md"), "# {{title}}\n")
+    await writeFileDeep(
+      join(template, "components", "Cover.vue"),
+      "<template>{{ title }}</template>\n",
+    )
+    const target = join(root, "decks", "talk")
+    await copyTemplate(template, target, { name: "talk", title: "A Talk" })
+    expect(
+      await readFile(join(target, "components", "Cover.vue"), "utf8"),
+    ).toBe("<template>{{ title }}</template>\n")
+  })
+})
