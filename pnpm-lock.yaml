@@ -204,8 +204,8 @@ importers:
   packages/diapo:
     dependencies:
       '@kud/ink-ui':
-        specifier: 0.50.1
-        version: 0.50.1(ink@8.0.0(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)
+        specifier: 0.51.0
+        version: 0.51.0(commander@15.1.0)(ink@8.0.0(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)
       '@slidev/cli':
         specifier: 53.5.2
         version: 53.5.2(@nuxt/kit@3.21.11)(@oxc-project/types@0.164.0)(@types/node@26.6.12)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.48)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(esbuild@0.28.2)(katex@0.19.1)(lightningcss@1.33.0)(markdown-it@15.2.1)(mermaid@12.4.1)(monaco-editor@0.58.0)(oxc-parser@0.153.0)(playwright-chromium@1.65.1)(postcss@8.5.35)(react@19.3.1)(rolldown@1.6.0)(rollup@4.68.7)(srvx@1.0.8)(tsx@4.23.16)(typescript@6.0.3)
@@ -788,12 +788,16 @@ packages:
     resolution: {integrity: sha512-TLMi/VWxXr7uBofPz7mTejfqL7NHZsiz+E8pTCjJBa0mMZUT0ABqpnSFzi8COgSVBVojzJb9mXAA1qlMJ5bz/g==}
     engines: {node: '>=22'}
 
-  '@kud/ink-ui@0.50.1':
-    resolution: {integrity: sha512-xLEvuSrrfMip+6gQ8mi34bg978EHvHgzE1te2WRVd7hM0r/Nu3Stn9jQhKJAK1wjMxWywP8zfyDghDkR/vs25g==}
+  '@kud/ink-ui@0.51.0':
+    resolution: {integrity: sha512-9JEViWWraL6N1jdnx8Q/tT6Fpp8WnmGdalr+JraheaSRKHb8WXq0qFzryVh5XfaJfmyFXUuMhFgSVFOokLyI7A==}
     engines: {node: '>=22'}
     peerDependencies:
+      commander: '>=15'
       ink: '>=7'
       react: '>=19'
+    peerDependenciesMeta:
+      commander:
+        optional: true
 
   '@leichtgewicht/ip-codec@2.0.5':
     resolution: {integrity: sha512-Vo+PSpZG2/fmgmiNzYK9qWRh8h/CHrwD0mo1h1DzL4yzHNSfWYujGTYsWGreD000gcgmZ7K4Ys6Tx9TxtsKdDw==}
@@ -5027,7 +5031,7 @@ snapshots:
 
   '@kud/glyphs@0.7.0': {}
 
-  '@kud/ink-ui@0.50.1(ink@8.0.0(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)':
+  '@kud/ink-ui@0.51.0(commander@15.1.0)(ink@8.0.0(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@kud/glyphs': 0.7.0
       cli-spinners: 3.4.0
@@ -5035,6 +5039,8 @@ snapshots:
       ink: 8.0.0(@types/react@19.3.4)(react@19.3.1)
       react: 19.3.1
       string-width: 9.0.0
+    optionalDependencies:
+      commander: 15.1.0
 
   '@leichtgewicht/ip-codec@2.0.5': {}
 
@@ -6778,7 +6784,7 @@ snapshots:
       '@vue/shared': 3.5.48
       estree-walker: 2.0.2
       magic-string: 0.30.21
-      postcss: 8.5.33
+      postcss: 8.5.35
       source-map-js: 1.3.0
 
   '@vue/compiler-ssr@3.5.45':
