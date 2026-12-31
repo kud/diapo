@@ -30,7 +30,7 @@
     "test:watch": "vitest"
   },
   "dependencies": {
-    "@kud/ink-ui": "0.50.1",
+    "@kud/ink-ui": "0.51.0",
     "@slidev/cli": "53.5.2",
     "chalk": "6.0.1",
     "citty": "0.2.2",
