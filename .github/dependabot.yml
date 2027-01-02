@@ -25,6 +25,9 @@ updates:
       # typescript-eslint 8.x supports TypeScript < 6.1 only; lift once it supports 7.
       - dependency-name: "typescript"
         versions: [">=6.1.0"]
+      # 54.0.0 serves a blank page when pnpm installs the CLI only through @kud/diapo; lift once a release fixes it.
+      - dependency-name: "@slidev/cli"
+        versions: [">=54.0.0"]
     groups:
       minor-patch:
         patterns: ["*"]
